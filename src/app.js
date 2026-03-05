@@ -63,7 +63,9 @@ const notes = []
         
 
     */
-   
+
+
+   // ------Post-----
     app.post("/notes", async (req, res) => {
 
         const data = req.body
@@ -77,14 +79,57 @@ const notes = []
         })
     })
 
+
+    // ------get------
     app.get("/notes", async (req, res) => {
         
         const notes = await noteModel.find()
+
+        /*  const notes = await noteModel.findOne({  //fineOne() will find particular note
+            title: "title_description"
+        }) */
 
         res.status(200).json({
             message: "Notes fetched Sucessfully.",
             notes: notes
         })
     })
+
+
+    //-----delete-----
+    app.delete("/notes/:id", async (req, res) => {
+
+        const id = req.params.id
+
+        await noteModel.findOneAndDelete({
+            _id: id
+        })
+
+        res.status(200).json({
+            message: "Note deleted sucessfully"
+        })
+    })
+  
+
+    //------patch-------
+    app.patch("/notes/:id", async (req, res) => {
+
+        const id = req.params.id
+        const description = req.body.description
+
+        await noteModel.findOneAndUpdate({
+            _id: id
+        }, 
+        {
+          description: description  
+        }
+        )
+
+        res.status(200).json({
+            message: "Note Updated Sucessfully"
+        })
+
+    })
+
 
 module.exports = app
